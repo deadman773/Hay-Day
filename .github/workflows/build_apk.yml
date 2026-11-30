@@ -1,4 +1,4 @@
-name: Unzip & Build Hay Farm Flutter APK
+name: Unzip & Build Hay Farm v2 APK
 
 on:
   push:
@@ -46,10 +46,9 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Generate Android Platform & Configure Manifest
+      - name: Generate Android Platform & Configure App
         run: |
           cd "$APP_DIR"
-          sed -i 's/flame:.*/flame: 1.20.0/' pubspec.yaml
           flutter create --platforms=android --org com.hayfarm.offline --project-name hay_farm .
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if [ -f "$MANIFEST" ]; then
@@ -66,5 +65,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: HayFarm-Flutter-APK
+          name: HayFarm-v2-APK
           path: ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release.apk
