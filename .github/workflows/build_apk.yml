@@ -49,6 +49,7 @@ jobs:
       - name: Generate Android Platform & Configure Manifest
         run: |
           cd "$APP_DIR"
+          sed -i 's/flame:.*/flame: 1.20.0/' pubspec.yaml
           flutter create --platforms=android --org com.hayfarm.offline --project-name hay_farm .
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           if [ -f "$MANIFEST" ]; then
